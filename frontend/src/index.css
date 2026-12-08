@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F7F5FF;
+    color: #20185B;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: #20185B;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .dark body {
+    background-color: #0f0a2a;
+    color: #f1f0f7;
+  }
+
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #f1f0f7;
+  }
+}
+
+/* Custom scrollbars for clean academic UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F5FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E0F5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5bdf5;
+}
+
+@layer components {
+  /* Exact Reference UI Card */
+  .prep-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E0F5;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px -2px rgba(88, 56, 232, 0.05), 0 2px 6px -1px rgba(33, 21, 110, 0.03);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .prep-card:hover {
+    box-shadow: 0 8px 24px -4px rgba(88, 56, 232, 0.09), 0 3px 8px -2px rgba(33, 21, 110, 0.05);
+  }
+
+  .dark .prep-card {
+    background-color: #18123c;
+    border-color: #2c225a;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Primary Button (Purple Fill) */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 12px;
+    background-color: #5838E8;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+    box-shadow: 0 2px 8px rgba(88, 56, 232, 0.25);
+  }
+
+  .btn-primary:hover {
+    background-color: #492bd4;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(88, 56, 232, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Secondary Button (Lavender outline / Light background) */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #E5E0F5;
+    color: #20185B;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .btn-secondary:hover {
+    background-color: #EDE7FF;
+    border-color: #5838E8;
+    color: #5838E8;
+  }
+
+  /* Outlined Button with Purple Border */
+  .btn-outline-purple {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 12px;
+    background-color: #EDE7FF;
+    border: 1.5px solid #5838E8;
+    color: #5838E8;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .btn-outline-purple:hover {
+    background-color: #5838E8;
+    color: #FFFFFF;
+  }
+
+  /* Input fields */
+  .input-prep {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E0F5;
+    border-radius: 12px;
+    color: #20185B;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .input-prep:focus {
+    outline: none;
+    border-color: #5838E8;
+    box-shadow: 0 0 0 3px rgba(88, 56, 232, 0.12);
+  }
+
+  .dark .input-prep {
+    background-color: #1d1647;
+    border-color: #352a6b;
+    color: #f1f0f7;
+  }
+
+  /* Badges matching palette */
+  .badge-purple {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: #EDE7FF;
+    color: #5838E8;
+  }
+
+  .badge-teal {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: rgba(55, 201, 177, 0.15);
+    color: #199480;
+  }
+
+  .badge-coral {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: rgba(255, 148, 126, 0.15);
+    color: #e04e33;
+  }
+
+  .badge-yellow {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: rgba(255, 200, 92, 0.2);
+    color: #b37e09;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(88, 56, 232, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(88, 56, 232, 0.4); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
